@@ -1,3 +1,5 @@
+import ApiStatus from "./components/ApiStatus";
+
 function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-white">
@@ -26,6 +28,7 @@ function App() {
           focus:border-sky-400"
         />
       </main>
+      <ApiStatus />
     </div>
   );
 }
