@@ -55,9 +55,9 @@ app.use((err, req, res, next) => {
   let message = "Internal server error";
 
   if (statusCode === 502) {
-    message = "Location service is temporarily unavailable.";
+    message = "Weather service is temporarily unavailable.";
   } else if (statusCode === 504) {
-    message = "Location service request timed out.";
+    message = "Weather service request timed out.";
   }
 
   res.status(statusCode).json({
