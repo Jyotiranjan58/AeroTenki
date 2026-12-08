@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 import ApiStatus from "./components/ApiStatus";
 import LocationSearch from "./components/LocationSearch";
+import HourlyForecast from "./components/HourlyForecast";
+import DailyForecast from "./components/DailyForecast";
 
 import { getWeather } from "./services/weatherApi";
 
@@ -279,6 +281,11 @@ function App() {
                 ))}
               </div>
             </div>
+            {/* Hourly weather forecast */}
+            <HourlyForecast weather={weather} getWeatherInfo={getWeatherInfo} />
+
+            {/* 7-day weather forecast */}
+            <DailyForecast weather={weather} getWeatherInfo={getWeatherInfo} />
 
             {/* Data source and cache information */}
             <p className="mt-5 text-right text-xs text-slate-500">
