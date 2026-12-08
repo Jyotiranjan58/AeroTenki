@@ -4,6 +4,7 @@ import ApiStatus from "./components/ApiStatus";
 import LocationSearch from "./components/LocationSearch";
 import HourlyForecast from "./components/HourlyForecast";
 import DailyForecast from "./components/DailyForecast";
+import WeatherDetails from "./components/WeatherDetails";
 
 import { getWeather } from "./services/weatherApi";
 
@@ -286,6 +287,9 @@ function App() {
 
             {/* 7-day weather forecast */}
             <DailyForecast weather={weather} getWeatherInfo={getWeatherInfo} />
+
+            {/* Detailed weather information */}
+            <WeatherDetails weather={weather} />
 
             {/* Data source and cache information */}
             <p className="mt-5 text-right text-xs text-slate-500">
