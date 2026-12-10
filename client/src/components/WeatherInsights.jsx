@@ -13,6 +13,7 @@ function formatTime(dateTime) {
   if (hourText == null) return "later";
 
   const hour = Number(hourText);
+
   if (Number.isNaN(hour)) return "later";
 
   return `${hour % 12 || 12} ${hour >= 12 ? "PM" : "AM"}`;
@@ -126,13 +127,17 @@ function normalizeDaily(daily) {
   return [];
 }
 
-function buildInsights(weather) {
+function buildInsights(weather, settings) {
   const current = weather?.current;
 
   if (!current) return [];
 
   const currentTime = current.time;
   const currentDate = currentTime?.slice(0, 10);
+
+  const temperatureUnit = settings?.temperatureUnit ?? "celsius";
+
+  const windSpeedUnit = settings?.windSpeedUnit ?? "kmh";
 
   const hourlyRows = normalizeHourly(weather.hourly);
   const dailyRows = normalizeDaily(weather.daily);
@@ -149,9 +154,10 @@ function buildInsights(weather) {
   // 1. Rain outlook
   const rainHour = upcomingHours.find(
     (hour) =>
+      isRainyCode(hour.weatherCode) ||
       (hour.precipitationProbability !== null &&
         hour.precipitationProbability >= 40) ||
-      (hour.precipitation !== null && hour.precipitation > 0.1),
+      (hour.precipitation !== null && hour.precipitation > 0),
   );
 
   const maximumRainChance = upcomingHours.reduce(
@@ -190,7 +196,9 @@ function buildInsights(weather) {
       icon: "☀️",
       category: "Rain outlook",
       title: "No strong rain signal",
-      description: `The highest rain probability in the next 12 hours is ${Math.round(maximumRainChance)}%.`,
+      description: `The highest rain probability in the next 12 hours is ${Math.round(
+        maximumRainChance,
+      )}%.`,
       tone: "green",
     });
   } else {
@@ -209,25 +217,47 @@ function buildInsights(weather) {
     current.apparent_temperature ?? current.temperature_2m,
   );
 
+  // Convert to Celsius for consistent comparison thresholds.
+  const apparentTemperatureCelsius =
+    apparentTemperature === null
+      ? null
+      : temperatureUnit === "fahrenheit"
+        ? ((apparentTemperature - 32) * 5) / 9
+        : apparentTemperature;
+
+  const temperatureSymbol =
+    weather?.units?.current?.apparent_temperature ||
+    (temperatureUnit === "fahrenheit" ? "°F" : "°C");
+
   if (apparentTemperature !== null) {
     let title;
     let description;
 
-    if (apparentTemperature >= 36) {
+    if (apparentTemperatureCelsius >= 36) {
       title = "Very hot conditions";
-      description = `It feels like ${Math.round(apparentTemperature)}°. Stay hydrated and limit strenuous outdoor activity during the hottest hours.`;
-    } else if (apparentTemperature >= 30) {
+      description = `It feels like ${Math.round(
+        apparentTemperature,
+      )}${temperatureSymbol}. Stay hydrated and limit strenuous outdoor activity during the hottest hours.`;
+    } else if (apparentTemperatureCelsius >= 30) {
       title = "A warm day ahead";
-      description = `It feels like ${Math.round(apparentTemperature)}°. Keep cool and drink enough water.`;
-    } else if (apparentTemperature <= 10) {
+      description = `It feels like ${Math.round(
+        apparentTemperature,
+      )}${temperatureSymbol}. Keep cool and drink enough water.`;
+    } else if (apparentTemperatureCelsius <= 10) {
       title = "Cold conditions";
-      description = `It feels like ${Math.round(apparentTemperature)}°. Consider wearing warm clothing outdoors.`;
-    } else if (apparentTemperature <= 18) {
+      description = `It feels like ${Math.round(
+        apparentTemperature,
+      )}${temperatureSymbol}. Consider wearing warm clothing outdoors.`;
+    } else if (apparentTemperatureCelsius <= 18) {
       title = "A cool day";
-      description = `It feels like ${Math.round(apparentTemperature)}°. A light layer may be useful outdoors.`;
+      description = `It feels like ${Math.round(
+        apparentTemperature,
+      )}${temperatureSymbol}. A light layer may be useful outdoors.`;
     } else {
       title = "Comfortable temperatures";
-      description = `It currently feels like ${Math.round(apparentTemperature)}°, with relatively mild conditions.`;
+      description = `It currently feels like ${Math.round(
+        apparentTemperature,
+      )}${temperatureSymbol}, with relatively mild conditions.`;
     }
 
     insights.push({
@@ -250,11 +280,22 @@ function buildInsights(weather) {
     category: "UV guidance",
     title: uvGuidance.title,
     description: uvGuidance.description,
-    tone: uvIndex !== null && uvIndex >= 6 ? "orange" : "green",
+    tone: uvIndex === null ? "neutral" : uvIndex >= 6 ? "orange" : "green",
   });
 
   // 4. Outdoor activity guidance
   const windSpeed = toNumber(current.wind_speed_10m);
+
+  // Convert wind speed to km/h for consistent comparisons.
+  const windSpeedKmh =
+    windSpeed === null
+      ? null
+      : windSpeedUnit === "mph"
+        ? windSpeed * 1.609344
+        : windSpeedUnit === "ms"
+          ? windSpeed * 3.6
+          : windSpeed;
+
   const isCurrentlyRainy = isRainyCode(current.weather_code);
   const isRainLikely = maximumRainChance >= 50;
 
@@ -268,11 +309,11 @@ function buildInsights(weather) {
     concerns.push("UV levels are high");
   }
 
-  if (apparentTemperature !== null && apparentTemperature >= 36) {
+  if (apparentTemperatureCelsius !== null && apparentTemperatureCelsius >= 36) {
     concerns.push("temperatures feel very hot");
   }
 
-  if (windSpeed !== null && windSpeed >= 30) {
+  if (windSpeedKmh !== null && windSpeedKmh >= 30) {
     concerns.push("winds are quite strong");
   }
 
@@ -293,8 +334,8 @@ function buildInsights(weather) {
   return insights;
 }
 
-function WeatherInsights({ weather }) {
-  const insights = buildInsights(weather);
+function WeatherInsights({ weather, settings }) {
+  const insights = buildInsights(weather, settings);
 
   if (!weather?.current) return null;
 

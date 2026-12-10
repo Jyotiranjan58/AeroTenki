@@ -36,7 +36,6 @@ function DailyForecast({ weather, getWeatherInfo }) {
 
   let dailyRows = [];
 
-  // Support an array of daily forecast objects.
   if (Array.isArray(daily)) {
     dailyRows = daily.map((entry) => ({
       date: entry.time,
@@ -47,10 +46,7 @@ function DailyForecast({ weather, getWeatherInfo }) {
         entry.precipitation_probability_max ??
         entry.precipitationProbabilityMax,
     }));
-  }
-
-  // Also support the original Open-Meteo arrays format.
-  else if (Array.isArray(daily?.time)) {
+  } else if (Array.isArray(daily?.time)) {
     dailyRows = daily.time.map((date, index) => ({
       date,
       weatherCode: daily.weather_code?.[index],
@@ -61,6 +57,9 @@ function DailyForecast({ weather, getWeatherInfo }) {
   }
 
   const forecastDays = dailyRows.filter((day) => day.date).slice(0, 7);
+
+  const temperatureUnit =
+    dailyUnits?.temperature_2m_max || (dailyUnits?.temperature_2m_min ?? "°C");
 
   return (
     <section className="mt-8 rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
@@ -113,20 +112,19 @@ function DailyForecast({ weather, getWeatherInfo }) {
                     {day.maxTemperature != null
                       ? Math.round(day.maxTemperature)
                       : "—"}
-                    °
+                    {day.maxTemperature != null ? temperatureUnit : ""}
                   </span>
 
                   <span className="text-sm text-slate-500">
                     {day.minTemperature != null
                       ? Math.round(day.minTemperature)
                       : "—"}
-                    °
+                    {day.minTemperature != null ? temperatureUnit : ""}
                   </span>
                 </div>
 
                 <div className="mt-4 flex items-center gap-1 text-xs text-sky-300">
                   <span>💧</span>
-
                   <span>
                     {day.precipitation != null ? `${day.precipitation}%` : "—"}
                   </span>

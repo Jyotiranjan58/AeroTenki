@@ -6,6 +6,7 @@ import HourlyForecast from "./components/HourlyForecast";
 import DailyForecast from "./components/DailyForecast";
 import WeatherDetails from "./components/WeatherDetails";
 import WeatherInsights from "./components/WeatherInsights";
+import WeatherSettings from "./components/WeatherSettings";
 
 import { getWeather } from "./services/weatherApi";
 
@@ -49,12 +50,68 @@ function getWeatherInfo(code) {
   );
 }
 
+const DEFAULT_WEATHER_SETTINGS = {
+  temperatureUnit: "celsius",
+  windSpeedUnit: "kmh",
+  precipitationUnit: "mm",
+};
+
+function getSavedSettings() {
+  try {
+    const saved = localStorage.getItem("aerotenki-weather-settings");
+
+    if (!saved) return DEFAULT_WEATHER_SETTINGS;
+
+    const parsed = JSON.parse(saved);
+
+    return {
+      temperatureUnit: ["celsius", "fahrenheit"].includes(
+        parsed.temperatureUnit,
+      )
+        ? parsed.temperatureUnit
+        : "celsius",
+
+      windSpeedUnit: ["kmh", "mph", "ms"].includes(parsed.windSpeedUnit)
+        ? parsed.windSpeedUnit
+        : "kmh",
+
+      precipitationUnit: ["mm", "inch"].includes(parsed.precipitationUnit)
+        ? parsed.precipitationUnit
+        : "mm",
+    };
+  } catch {
+    return DEFAULT_WEATHER_SETTINGS;
+  }
+}
+
 function App() {
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [weather, setWeather] = useState(null);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [settings, setSettings] = useState(getSavedSettings);
+
+  // Save preferences whenever they change.
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "aerotenki-weather-settings",
+        JSON.stringify(settings),
+      );
+    } catch (err) {
+      console.warn("Unable to save weather settings:", err);
+    }
+  }, [settings]);
+
+  // Update an individual setting.
+  const handleSettingsChange = (key, value) => {
+    setSettings((previousSettings) => ({
+      ...previousSettings,
+      [key]: value,
+    }));
+  };
 
   // Fetch weather whenever the selected location changes.
   useEffect(() => {
@@ -72,9 +129,9 @@ function App() {
           latitude: selectedLocation.latitude,
           longitude: selectedLocation.longitude,
           timezone: selectedLocation.timezone || "auto",
-          temperatureUnit: "celsius",
-          windSpeedUnit: "kmh",
-          precipitationUnit: "mm",
+          temperatureUnit: settings.temperatureUnit,
+          windSpeedUnit: settings.windSpeedUnit,
+          precipitationUnit: settings.precipitationUnit,
           forecastDays: 7,
           signal: controller.signal,
         });
@@ -94,7 +151,12 @@ function App() {
     fetchWeather();
 
     return () => controller.abort();
-  }, [selectedLocation]);
+  }, [
+    selectedLocation,
+    settings.temperatureUnit,
+    settings.windSpeedUnit,
+    settings.precipitationUnit,
+  ]);
 
   const locationName = selectedLocation
     ? [selectedLocation.name, selectedLocation.admin1, selectedLocation.country]
@@ -184,6 +246,12 @@ function App() {
             <LocationSearch onSelect={setSelectedLocation} />
           </div>
         </section>
+
+        {/* Weather settings */}
+        <WeatherSettings
+          settings={settings}
+          onSettingsChange={handleSettingsChange}
+        />
 
         {/* Loading state */}
         {loading && (
@@ -293,7 +361,7 @@ function App() {
             <WeatherDetails weather={weather} />
 
             {/* Smart weather insights */}
-            <WeatherInsights weather={weather} />
+            <WeatherInsights weather={weather} settings={settings} />
 
             {/* Data source and cache information */}
             <p className="mt-5 text-right text-xs text-slate-500">
