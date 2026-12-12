@@ -91,6 +91,10 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Current location detection states.
+  const [locationLoading, setLocationLoading] = useState(false);
+  const [locationError, setLocationError] = useState("");
+
   const [settings, setSettings] = useState(getSavedSettings);
 
   // Save preferences whenever they change.
@@ -111,6 +115,66 @@ function App() {
       ...previousSettings,
       [key]: value,
     }));
+  };
+
+  // Detect the user's current location using browser geolocation.
+  const handleUseCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      setLocationError("Your browser does not support location detection.");
+      return;
+    }
+
+    setLocationLoading(true);
+    setLocationError("");
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+
+        // Use the detected coordinates as the selected location.
+        setSelectedLocation({
+          id: "current-location",
+          name: "Current location",
+          latitude,
+          longitude,
+          timezone: "auto",
+        });
+
+        setLocationLoading(false);
+      },
+
+      (error) => {
+        let message = "Unable to detect your location.";
+
+        switch (error.code) {
+          case 1:
+            message =
+              "Location permission denied. Please allow location access in your browser settings.";
+            break;
+
+          case 2:
+            message =
+              "Your location is currently unavailable. Please try again.";
+            break;
+
+          case 3:
+            message = "Location detection timed out. Please try again.";
+            break;
+
+          default:
+            message = "Something went wrong while detecting your location.";
+        }
+
+        setLocationError(message);
+        setLocationLoading(false);
+      },
+
+      {
+        enableHighAccuracy: false,
+        timeout: 15000,
+        maximumAge: 300000,
+      },
+    );
   };
 
   // Fetch weather whenever the selected location changes.
@@ -244,6 +308,28 @@ function App() {
 
           <div className="mx-auto mt-9 max-w-2xl text-left">
             <LocationSearch onSelect={setSelectedLocation} />
+
+            {/* Current location button */}
+            <div className="mt-4 flex flex-col items-center gap-3">
+              <button
+                type="button"
+                onClick={handleUseCurrentLocation}
+                disabled={locationLoading}
+                className="flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-5 py-3 text-sm font-medium text-sky-300 transition hover:bg-sky-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <span>📍</span>
+
+                {locationLoading
+                  ? "Detecting your location..."
+                  : "Use My Current Location"}
+              </button>
+
+              {locationError && (
+                <p role="alert" className="text-center text-sm text-red-400">
+                  {locationError}
+                </p>
+              )}
+            </div>
           </div>
         </section>
 
