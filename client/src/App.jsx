@@ -7,6 +7,7 @@ import DailyForecast from "./components/DailyForecast";
 import WeatherDetails from "./components/WeatherDetails";
 import WeatherInsights from "./components/WeatherInsights";
 import WeatherSettings from "./components/WeatherSettings";
+import FavoriteLocations from "./components/FavoriteLocations";
 
 import { getWeather } from "./services/weatherApi";
 
@@ -118,7 +119,7 @@ function App() {
   };
 
   // Detect the user's current location using browser geolocation.
-  const handleUseCurrentLocation = () => {
+  const handleUseCurrentLocation = (forceFresh = false) => {
     if (!navigator.geolocation) {
       setLocationError("Your browser does not support location detection.");
       return;
@@ -172,7 +173,7 @@ function App() {
       {
         enableHighAccuracy: false,
         timeout: 15000,
-        maximumAge: 300000,
+        maximumAge: forceFresh ? 0 : 300000,
       },
     );
   };
@@ -313,15 +314,23 @@ function App() {
             <div className="mt-4 flex flex-col items-center gap-3">
               <button
                 type="button"
-                onClick={handleUseCurrentLocation}
-                disabled={locationLoading}
+                onClick={() =>
+                  handleUseCurrentLocation(
+                    selectedLocation?.id === "current-location",
+                  )
+                }
+                disabled={locationLoading || loading}
                 className="flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-5 py-3 text-sm font-medium text-sky-300 transition hover:bg-sky-400/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <span>📍</span>
 
                 {locationLoading
                   ? "Detecting your location..."
-                  : "Use My Current Location"}
+                  : loading && selectedLocation?.id === "current-location"
+                    ? "Updating weather..."
+                    : selectedLocation?.id === "current-location"
+                      ? "Refresh My Location"
+                      : "Use My Current Location"}
               </button>
 
               {locationError && (
@@ -337,6 +346,12 @@ function App() {
         <WeatherSettings
           settings={settings}
           onSettingsChange={handleSettingsChange}
+        />
+
+        {/* Favorite cities */}
+        <FavoriteLocations
+          selectedLocation={selectedLocation}
+          onSelect={setSelectedLocation}
         />
 
         {/* Loading state */}
