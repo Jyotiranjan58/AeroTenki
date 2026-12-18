@@ -136,7 +136,6 @@ function buildInsights(weather, settings) {
   const currentDate = currentTime?.slice(0, 10);
 
   const temperatureUnit = settings?.temperatureUnit ?? "celsius";
-
   const windSpeedUnit = settings?.windSpeedUnit ?? "kmh";
 
   const hourlyRows = normalizeHourly(weather.hourly);
@@ -318,7 +317,7 @@ function buildInsights(weather, settings) {
   }
 
   insights.push({
-    icon: "🏞️",
+    icon: "🧭",
     category: "Outdoor plans",
     title:
       concerns.length === 0
@@ -340,62 +339,86 @@ function WeatherInsights({ weather, settings }) {
   if (!weather?.current) return null;
 
   const toneClasses = {
-    blue: "border-sky-500/20 bg-sky-500/5",
-    green: "border-emerald-500/20 bg-emerald-500/5",
-    orange: "border-amber-500/20 bg-amber-500/5",
-    neutral: "border-slate-700 bg-slate-900",
+    blue: {
+      card: "border-sky-300/15 bg-gradient-to-br from-[#34304b] to-[#292338]",
+      icon: "border-sky-200/15 bg-sky-200/10 text-sky-100",
+      dot: "bg-sky-200",
+    },
+    green: {
+      card: "border-emerald-200/15 bg-gradient-to-br from-[#303b3b] to-[#292f39]",
+      icon: "border-emerald-200/15 bg-emerald-200/10 text-emerald-100",
+      dot: "bg-emerald-200",
+    },
+    orange: {
+      card: "border-amber-200/15 bg-gradient-to-br from-[#443344] to-[#30293b]",
+      icon: "border-amber-200/15 bg-amber-200/10 text-amber-100",
+      dot: "bg-amber-200",
+    },
+    neutral: {
+      card: "border-[#b9a8e2]/15 bg-gradient-to-br from-[#342d46] to-[#292338]",
+      icon: "border-[#d9c9ef]/15 bg-[#b9a8e2]/10 text-[#e7dcf6]",
+      dot: "bg-[#c9b9eb]",
+    },
   };
 
   return (
-    <section className="mt-8">
+    <section className="mt-8 sakura-fade-in">
       <div className="mb-5">
-        <p className="text-sm text-sky-400">Smart weather summaries</p>
+        <p className="text-sm font-medium tracking-wide text-[#e7a6c4]">
+          A little guidance for your day
+        </p>
 
-        <h4 className="mt-1 text-xl font-semibold text-white">
+        <h4 className="sakura-heading mt-1 text-xl font-semibold text-[#f8f2fb] sm:text-2xl">
           Weather Insights
         </h4>
 
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#b9b0c8]">
           Helpful summaries based on current conditions and the forecast.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {insights.map((insight) => (
-          <article
-            key={insight.category}
-            className={`rounded-2xl border p-5 transition hover:border-sky-400/40 ${
-              toneClasses[insight.tone]
-            }`}
-          >
-            <div className="flex items-start gap-4">
-              <span
-                className="text-3xl"
-                role="img"
-                aria-label={insight.category}
-              >
-                {insight.icon}
-              </span>
+        {insights.map((insight, index) => {
+          const tone = toneClasses[insight.tone] || toneClasses.neutral;
 
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  {insight.category}
-                </p>
+          return (
+            <article
+              key={insight.category}
+              style={{ animationDelay: `${index * 90}ms` }}
+              className={`group rounded-2xl border p-5 shadow-[0_12px_35px_rgba(10,7,20,0.12)] transition duration-300 hover:-translate-y-1 hover:border-[#e7a6c4]/35 hover:shadow-[0_16px_40px_rgba(10,7,20,0.22)] ${tone.card} sakura-fade-in`}
+            >
+              <div className="flex items-start gap-4">
+                <span
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border text-2xl transition duration-300 group-hover:scale-105 ${tone.icon}`}
+                  role="img"
+                  aria-label={insight.category}
+                >
+                  {insight.icon}
+                </span>
 
-                <h5 className="mt-1 font-semibold text-white">
-                  {insight.title}
-                </h5>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`h-1.5 w-1.5 rounded-full ${tone.dot}`} />
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c9bfd6]">
+                      {insight.category}
+                    </p>
+                  </div>
 
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  {insight.description}
-                </p>
+                  <h5 className="mt-2 font-semibold leading-snug text-[#fff8fd]">
+                    {insight.title}
+                  </h5>
+
+                  <p className="mt-2 text-sm leading-relaxed text-[#c8bfd2]">
+                    {insight.description}
+                  </p>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
-      <p className="mt-3 text-xs text-slate-500">
+      <p className="mt-4 text-xs leading-relaxed text-[#93899f]">
         Insights are generated from available weather data and simple forecast
         rules.
       </p>

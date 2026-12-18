@@ -48,82 +48,122 @@ function HourlyForecast({ weather, getWeatherInfo }) {
     .slice(startIndex, startIndex + 24);
 
   return (
-    <section className="mt-8 rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+    <section className="sakura-fade-in mt-8 overflow-hidden rounded-[28px] border border-[var(--sakura-border)] bg-[linear-gradient(135deg,rgba(53,43,72,0.88),rgba(37,31,52,0.9))] p-5 shadow-[0_18px_55px_rgba(10,7,20,0.18)] backdrop-blur-xl sm:p-7">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm text-sky-400">Weather forecast</p>
-
-          <h4 className="mt-1 text-xl font-semibold text-white">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--sakura-pink)]">
+            Weather forecast · 花びら
+          </p>
+          <h4 className="sakura-heading mt-2 text-xl font-semibold text-[var(--sakura-text)] sm:text-2xl">
             Hourly Forecast
           </h4>
+          <p className="mt-1 text-sm text-[var(--sakura-muted)]">
+            A gentle look at the next part of your day.
+          </p>
         </div>
 
-        <span className="rounded-full border border-slate-700 px-3 py-1.5 text-xs text-slate-400">
+        <span className="rounded-full border border-[rgba(185,168,226,0.24)] bg-[rgba(185,168,226,0.09)] px-4 py-2 text-xs font-medium tracking-wide text-[var(--sakura-mist)]">
           Next 24 hours
         </span>
       </div>
 
       {forecastHours.length === 0 ? (
-        <p className="py-6 text-center text-sm text-slate-400">
-          Hourly forecast data is currently unavailable.
-        </p>
+        <div className="rounded-2xl border border-dashed border-[var(--sakura-border)] bg-[rgba(255,255,255,0.025)] px-5 py-10 text-center">
+          <span className="text-3xl" role="img" aria-label="Cherry blossom">
+            🌸
+          </span>
+          <p className="mt-3 text-sm text-[var(--sakura-muted)]">
+            Hourly forecast data is currently unavailable.
+          </p>
+        </div>
       ) : (
-        <div className="flex gap-3 overflow-x-auto pb-3">
-          {forecastHours.map((hour) => {
+        <div className="sakura-hourly-scroll flex gap-3 overflow-x-auto pb-3">
+          {forecastHours.map((hour, index) => {
             const weatherInfo = getWeatherInfo(hour.weatherCode);
-
             const isCurrentHour =
               currentTime &&
               hour.time.slice(0, 13) === currentTime.slice(0, 13);
+            const precipitation =
+              hour.precipitation == null
+                ? null
+                : Math.min(100, Math.max(0, Number(hour.precipitation)));
 
             return (
-              <div
+              <article
                 key={hour.time}
-                className={`flex min-w-[110px] shrink-0 flex-col items-center rounded-2xl border p-4 transition ${
+                className={`group relative flex min-w-[124px] shrink-0 flex-col items-center overflow-hidden rounded-[22px] border px-4 py-5 text-center transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(12,8,22,0.22)] ${
                   isCurrentHour
-                    ? "border-sky-400/50 bg-sky-400/10"
-                    : "border-slate-800 bg-slate-950/70 hover:border-sky-400/30"
+                    ? "border-[rgba(231,166,196,0.58)] bg-[linear-gradient(160deg,rgba(202,131,166,0.2),rgba(185,168,226,0.11))] shadow-[0_0_28px_rgba(202,131,166,0.09)]"
+                    : "border-[var(--sakura-border)] bg-[rgba(22,18,34,0.38)] hover:border-[rgba(231,166,196,0.38)] hover:bg-[rgba(202,131,166,0.09)]"
                 }`}
+                style={{ animationDelay: `${Math.min(index * 35, 500)}ms` }}
               >
-                <p className="text-sm font-medium text-slate-300">
+                {isCurrentHour && (
+                  <span className="absolute right-3 top-3 h-1.5 w-1.5 rounded-full bg-[var(--sakura-pink)] shadow-[0_0_10px_var(--sakura-pink)]" />
+                )}
+
+                <p
+                  className={`text-sm font-semibold ${
+                    isCurrentHour
+                      ? "text-[var(--sakura-pink)]"
+                      : "text-[var(--sakura-mist)]"
+                  }`}
+                >
                   {isCurrentHour ? "Now" : formatHour(hour.time)}
                 </p>
 
                 <span
-                  className="my-4 text-3xl"
+                  className="my-4 inline-flex h-12 items-center justify-center text-3xl drop-shadow-[0_4px_10px_rgba(231,166,196,0.15)] transition duration-300 group-hover:scale-110"
                   role="img"
                   aria-label={weatherInfo.label}
                 >
                   {weatherInfo.icon}
                 </span>
 
-                <p className="text-2xl font-semibold text-white">
+                <p className="text-2xl font-semibold tracking-tight text-[var(--sakura-text)]">
                   {hour.temperature != null
                     ? Math.round(hour.temperature)
                     : "—"}
-
-                  <span className="ml-0.5 text-sm font-normal text-slate-400">
+                  <span className="ml-0.5 text-sm font-medium text-[var(--sakura-lavender)]">
                     {hour.temperature != null
                       ? hourlyUnits?.temperature_2m || "°"
                       : ""}
                   </span>
                 </p>
 
-                <p className="mt-2 text-center text-xs text-slate-400">
+                <p className="mt-2 min-h-[2rem] text-xs leading-4 text-[var(--sakura-muted)]">
                   {weatherInfo.label}
                 </p>
 
-                <div className="mt-4 flex items-center gap-1 text-xs text-sky-300">
-                  <span>💧</span>
-                  <span>
-                    {hour.precipitation != null
-                      ? `${hour.precipitation}%`
-                      : "—"}
-                  </span>
+                <div className="mt-4 w-full border-t border-[var(--sakura-border)] pt-3">
+                  <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-[var(--sakura-mist)]">
+                    <span role="img" aria-label="Rain chance">
+                      💧
+                    </span>
+                    <span>
+                      {precipitation == null ? "—" : `${precipitation}%`}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[10px] uppercase tracking-wider text-[var(--sakura-muted)]">
+                    Rain chance
+                  </p>
+                  {precipitation != null && (
+                    <div
+                      className="mt-2 h-1 overflow-hidden rounded-full bg-[rgba(221,212,239,0.12)]"
+                      role="progressbar"
+                      aria-label={`Rain chance ${precipitation}%`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={precipitation}
+                    >
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--sakura-lavender)] to-[var(--sakura-pink)] transition-all duration-500"
+                        style={{ width: `${precipitation}%` }}
+                      />
+                    </div>
+                  )}
                 </div>
-
-                <p className="mt-1 text-[10px] text-slate-500">Rain chance</p>
-              </div>
+              </article>
             );
           })}
         </div>

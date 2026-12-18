@@ -14,7 +14,7 @@ import { getWeather } from "./services/weatherApi";
 const WEATHER_CODES = {
   0: { label: "Clear sky", icon: "☀️" },
   1: { label: "Mainly clear", icon: "🌤️" },
-  2: { label: "Partly cloudy", icon: "⛅" },
+  2: { label: "Partly cloudy", icon: "🌥️" },
   3: { label: "Overcast", icon: "☁️" },
   45: { label: "Fog", icon: "🌫️" },
   48: { label: "Depositing rime fog", icon: "🌫️" },
@@ -30,13 +30,13 @@ const WEATHER_CODES = {
   67: { label: "Heavy freezing rain", icon: "🌧️" },
   71: { label: "Slight snowfall", icon: "🌨️" },
   73: { label: "Moderate snowfall", icon: "🌨️" },
-  75: { label: "Heavy snowfall", icon: "❄️" },
-  77: { label: "Snow grains", icon: "❄️" },
+  75: { label: "Heavy snowfall", icon: "🌨️" },
+  77: { label: "Snow grains", icon: "🌨️" },
   80: { label: "Slight rain showers", icon: "🌦️" },
   81: { label: "Moderate rain showers", icon: "🌧️" },
   82: { label: "Violent rain showers", icon: "⛈️" },
   85: { label: "Slight snow showers", icon: "🌨️" },
-  86: { label: "Heavy snow showers", icon: "❄️" },
+  86: { label: "Heavy snow showers", icon: "🌨️" },
   95: { label: "Thunderstorm", icon: "⛈️" },
   96: { label: "Thunderstorm with hail", icon: "⛈️" },
   99: { label: "Heavy thunderstorm with hail", icon: "⛈️" },
@@ -83,6 +83,189 @@ function getSavedSettings() {
   } catch {
     return DEFAULT_WEATHER_SETTINGS;
   }
+}
+
+const SAKURA_PETALS = [
+  { left: 7, size: 9, duration: 19, delay: -7 },
+  { left: 18, size: 12, duration: 23, delay: -14 },
+  { left: 31, size: 8, duration: 18, delay: -3 },
+  { left: 44, size: 10, duration: 22, delay: -11 },
+  { left: 58, size: 8, duration: 20, delay: -16 },
+  { left: 69, size: 12, duration: 24, delay: -5 },
+  { left: 81, size: 9, duration: 19, delay: -12 },
+  { left: 93, size: 11, duration: 22, delay: -2 },
+];
+
+function SakuraDecorations() {
+  return (
+    <div
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      aria-hidden="true"
+    >
+      <svg
+        className="sakura-branch sakura-branch-left"
+        viewBox="0 0 320 300"
+        fill="none"
+      >
+        <path
+          d="M-18 286 C48 236 72 191 113 150 C151 113 198 92 274 13 M93 169 C76 125 67 88 72 36 M158 112 C151 78 165 51 194 28 M203 82 C239 83 264 99 293 125"
+          stroke="#c99ab9"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <g fill="#d99abb" opacity="0.8">
+          <ellipse
+            cx="67"
+            cy="48"
+            rx="7"
+            ry="15"
+            transform="rotate(-28 67 48)"
+          />
+          <ellipse
+            cx="83"
+            cy="47"
+            rx="7"
+            ry="15"
+            transform="rotate(34 83 47)"
+          />
+          <ellipse cx="72" cy="29" rx="7" ry="15" transform="rotate(5 72 29)" />
+          <circle cx="73" cy="44" r="4" fill="#f2c8dc" />
+          <ellipse
+            cx="190"
+            cy="28"
+            rx="7"
+            ry="15"
+            transform="rotate(-28 190 28)"
+          />
+          <ellipse
+            cx="207"
+            cy="29"
+            rx="7"
+            ry="15"
+            transform="rotate(34 207 29)"
+          />
+          <ellipse
+            cx="199"
+            cy="11"
+            rx="7"
+            ry="15"
+            transform="rotate(5 199 11)"
+          />
+          <circle cx="199" cy="27" r="4" fill="#f2c8dc" />
+          <ellipse
+            cx="277"
+            cy="119"
+            rx="7"
+            ry="15"
+            transform="rotate(-28 277 119)"
+          />
+          <ellipse
+            cx="294"
+            cy="120"
+            rx="7"
+            ry="15"
+            transform="rotate(34 294 120)"
+          />
+          <ellipse
+            cx="286"
+            cy="102"
+            rx="7"
+            ry="15"
+            transform="rotate(5 286 102)"
+          />
+          <circle cx="286" cy="118" r="4" fill="#f2c8dc" />
+        </g>
+      </svg>
+
+      <svg
+        className="sakura-branch sakura-branch-right"
+        viewBox="0 0 320 300"
+        fill="none"
+      >
+        <path
+          d="M-18 286 C48 236 72 191 113 150 C151 113 198 92 274 13 M93 169 C76 125 67 88 72 36 M158 112 C151 78 165 51 194 28 M203 82 C239 83 264 99 293 125"
+          stroke="#c99ab9"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <g fill="#d99abb" opacity="0.8">
+          <ellipse
+            cx="67"
+            cy="48"
+            rx="7"
+            ry="15"
+            transform="rotate(-28 67 48)"
+          />
+          <ellipse
+            cx="83"
+            cy="47"
+            rx="7"
+            ry="15"
+            transform="rotate(34 83 47)"
+          />
+          <ellipse cx="72" cy="29" rx="7" ry="15" transform="rotate(5 72 29)" />
+          <circle cx="73" cy="44" r="4" fill="#f2c8dc" />
+          <ellipse
+            cx="190"
+            cy="28"
+            rx="7"
+            ry="15"
+            transform="rotate(-28 190 28)"
+          />
+          <ellipse
+            cx="207"
+            cy="29"
+            rx="7"
+            ry="15"
+            transform="rotate(34 207 29)"
+          />
+          <ellipse
+            cx="199"
+            cy="11"
+            rx="7"
+            ry="15"
+            transform="rotate(5 199 11)"
+          />
+          <circle cx="199" cy="27" r="4" fill="#f2c8dc" />
+          <ellipse
+            cx="277"
+            cy="119"
+            rx="7"
+            ry="15"
+            transform="rotate(-28 277 119)"
+          />
+          <ellipse
+            cx="294"
+            cy="120"
+            rx="7"
+            ry="15"
+            transform="rotate(34 294 120)"
+          />
+          <ellipse
+            cx="286"
+            cy="102"
+            rx="7"
+            ry="15"
+            transform="rotate(5 286 102)"
+          />
+          <circle cx="286" cy="118" r="4" fill="#f2c8dc" />
+        </g>
+      </svg>
+
+      {SAKURA_PETALS.map((petal, index) => (
+        <span
+          key={index}
+          className="sakura-petal"
+          style={{
+            "--petal-left": `${petal.left}%`,
+            "--petal-size": `${petal.size}px`,
+            "--petal-duration": `${petal.duration}s`,
+            "--petal-delay": `${petal.delay}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
 }
 
 function App() {
@@ -276,33 +459,60 @@ function App() {
     : [];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div
+      id="top"
+      className="relative isolate min-h-screen overflow-x-hidden text-sakura-text"
+    >
+      <SakuraDecorations />
       {/* Navigation */}
-      <header className="border-b border-white/10">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-          <h1 className="text-2xl font-bold tracking-tight">
-            Aero<span className="text-sky-400">Tenki</span>
-          </h1>
+      <header className="relative z-10 border-b border-sakura-border bg-sakura-night/45 shadow-lg shadow-black/5 backdrop-blur-xl">
+        <nav
+          aria-label="Main navigation"
+          className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:py-5"
+        >
+          <a
+            href="#top"
+            aria-label="AeroTenki home"
+            className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sakura-lavender"
+          >
+            <span
+              aria-hidden="true"
+              className="text-xl text-sakura-pink transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110"
+            >
+              ✿
+            </span>
+            <span className="sakura-heading text-xl font-semibold tracking-tight sm:text-2xl">
+              Aero<span className="text-sakura-pink">Tenki</span>
+            </span>
+          </a>
 
-          <span className="hidden text-sm text-slate-400 sm:block">
-            Weather Around The World
-          </span>
+          <div className="flex items-center gap-2 rounded-full border border-sakura-border bg-sakura-surface/45 px-3 py-2 sm:px-4">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-sakura-pink shadow-[0_0_10px_rgba(231,166,196,0.8)]"
+            />
+            <span className="text-[10px] font-medium tracking-wide text-sakura-muted sm:text-xs">
+              Weather Around The World
+            </span>
+          </div>
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-12">
+      <main className="relative z-10 mx-auto max-w-6xl px-5 py-12 sm:py-16">
         {/* Hero section */}
         <section className="mx-auto max-w-3xl text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-400">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-sakura-lavender sm:text-sm">
             Your global weather companion
           </p>
 
-          <h2 className="text-4xl font-bold leading-tight sm:text-6xl">
+          <h2 className="sakura-heading text-4xl font-semibold leading-tight sm:text-6xl">
             Discover Weather,
-            <span className="mt-2 block text-sky-400">Wherever You Are.</span>
+            <span className="mt-2 block bg-gradient-to-r from-sakura-mist via-sakura-pink to-sakura-lavender bg-clip-text text-transparent">
+              Wherever You Are.
+            </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-slate-400">
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-sakura-muted sm:text-base">
             Get real-time weather conditions and forecasts for cities around the
             world.
           </p>
@@ -320,7 +530,7 @@ function App() {
                   )
                 }
                 disabled={locationLoading || loading}
-                className="flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-5 py-3 text-sm font-medium text-sky-300 transition hover:bg-sky-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center gap-2 rounded-full border border-sakura-pink/35 bg-sakura-pink/10 px-5 py-3 text-sm font-medium text-sakura-mist shadow-lg shadow-sakura-pink/5 transition duration-300 hover:border-sakura-pink/60 hover:bg-sakura-pink/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <span>📍</span>
 
@@ -334,7 +544,7 @@ function App() {
               </button>
 
               {locationError && (
-                <p role="alert" className="text-center text-sm text-red-400">
+                <p role="alert" className="text-center text-sm text-rose-300">
                   {locationError}
                 </p>
               )}
@@ -356,12 +566,14 @@ function App() {
 
         {/* Loading state */}
         {loading && (
-          <div className="mt-12 rounded-3xl border border-slate-800 bg-slate-900 p-10 text-center">
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-slate-700 border-t-sky-400" />
+          <div className="mt-12 rounded-3xl border border-sakura-border bg-sakura-surface/85 p-10 text-center shadow-xl shadow-black/10 backdrop-blur-sm">
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-sakura-border border-t-sakura-pink" />
 
-            <p className="font-medium text-white">Fetching weather data...</p>
+            <p className="font-medium text-sakura-text">
+              Fetching weather data...
+            </p>
 
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-sakura-muted">
               Getting the latest conditions for {selectedLocation?.name}
             </p>
           </div>
@@ -369,36 +581,40 @@ function App() {
 
         {/* Error state */}
         {error && !loading && (
-          <div className="mt-12 rounded-2xl border border-red-500/30 bg-red-500/10 p-6 text-center">
-            <p className="font-semibold text-red-400">Unable to load weather</p>
+          <div className="mt-12 rounded-2xl border border-rose-300/25 bg-rose-300/10 p-6 text-center">
+            <p className="font-semibold text-rose-200">
+              Unable to load weather
+            </p>
 
-            <p className="mt-2 text-sm text-slate-300">{error}</p>
+            <p className="mt-2 text-sm text-sakura-mist">{error}</p>
           </div>
         )}
 
         {/* Current weather dashboard */}
         {weather && current && (
-          <section className="mt-14">
+          <section className="mt-14 sakura-fade-in">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm text-slate-400">Current weather</p>
+                <p className="text-sm uppercase tracking-[0.16em] text-sakura-muted">
+                  Current weather
+                </p>
 
-                <h3 className="mt-1 text-xl font-semibold text-white">
+                <h3 className="sakura-heading mt-1 text-2xl font-semibold text-sakura-text">
                   {locationName}
                 </h3>
               </div>
 
-              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-400">
+              <span className="rounded-full border border-sakura-lavender/25 bg-sakura-lavender/10 px-4 py-2 text-xs font-medium text-sakura-mist">
                 Live weather
               </span>
             </div>
 
             <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
               {/* Main weather card */}
-              <div className="overflow-hidden rounded-3xl border border-sky-400/20 bg-gradient-to-br from-sky-900 via-slate-900 to-slate-900 p-7 sm:p-9">
+              <div className="overflow-hidden rounded-3xl border border-sakura-pink/20 bg-gradient-to-br from-sakura-panel-soft via-sakura-panel to-sakura-night p-7 shadow-2xl shadow-black/20 sm:p-9">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm text-sky-200">
+                    <p className="text-sm text-sakura-mist">
                       {current.time?.replace("T", " ") || "Current conditions"}
                     </p>
 
@@ -415,14 +631,14 @@ function App() {
                 <div className="mt-8 flex items-center gap-4">
                   <h4 className="text-7xl font-bold tracking-tight sm:text-8xl">
                     {Math.round(current.temperature_2m ?? 0)}
-                    <span className="text-4xl text-sky-200">
+                    <span className="text-4xl text-sakura-pink">
                       {currentUnits?.temperature_2m || "°"}
                     </span>
                   </h4>
                 </div>
 
                 <div className="mt-8 border-t border-white/10 pt-5">
-                  <p className="text-sm text-slate-300">
+                  <p className="text-sm text-sakura-mist">
                     Weather conditions in {selectedLocation.name}
                   </p>
                 </div>
@@ -433,17 +649,17 @@ function App() {
                 {metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="rounded-2xl border border-slate-800 bg-slate-900 p-5 transition hover:border-sky-400/40"
+                    className="rounded-2xl border border-sakura-border bg-sakura-surface/85 p-5 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-sakura-pink/35 hover:bg-sakura-surface"
                   >
-                    <div className="flex items-center gap-2 text-sm text-slate-400">
+                    <div className="flex items-center gap-2 text-sm text-sakura-muted">
                       <span>{metric.icon}</span>
                       {metric.label}
                     </div>
 
-                    <p className="mt-4 text-2xl font-semibold text-white">
+                    <p className="mt-4 text-2xl font-semibold text-sakura-text">
                       {metric.value ?? "—"}
                       {metric.value != null && (
-                        <span className="ml-1 text-sm font-normal text-slate-400">
+                        <span className="ml-1 text-sm font-normal text-sakura-muted">
                           {metric.unit}
                         </span>
                       )}
@@ -465,7 +681,7 @@ function App() {
             <WeatherInsights weather={weather} settings={settings} />
 
             {/* Data source and cache information */}
-            <p className="mt-5 text-right text-xs text-slate-500">
+            <p className="mt-5 text-right text-xs text-sakura-muted">
               Weather data provided by Open-Meteo
             </p>
           </section>
@@ -473,14 +689,14 @@ function App() {
 
         {/* Initial empty state */}
         {!selectedLocation && (
-          <div className="mt-16 text-center">
-            <div className="text-6xl">🌍</div>
+          <div className="mt-16 text-center sakura-fade-in">
+            <div className="text-6xl">🌸</div>
 
-            <h3 className="mt-5 text-xl font-semibold">
+            <h3 className="sakura-heading mt-5 text-2xl font-semibold">
               Explore weather around the world
             </h3>
 
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-sakura-muted">
               Search for a city to discover its current weather.
             </p>
           </div>
@@ -492,8 +708,26 @@ function App() {
         </div>
       </main>
 
-      <footer className="border-t border-white/10 px-5 py-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} AeroTenki. Weather around the world.
+      <footer className="relative z-10 mt-8 border-t border-sakura-border bg-sakura-night/25 px-5 py-7 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2 text-sm font-medium text-sakura-mist transition hover:text-sakura-pink"
+          >
+            <span aria-hidden="true" className="text-sakura-pink">
+              ✿
+            </span>
+            <span className="sakura-heading">AeroTenki</span>
+          </a>
+
+          <p className="text-xs text-sakura-muted/75">
+            © {new Date().getFullYear()} AeroTenki. Weather around the world.
+          </p>
+
+          <p className="text-xs text-sakura-muted/75">
+            Weather data provided by Open-Meteo
+          </p>
+        </div>
       </footer>
     </div>
   );

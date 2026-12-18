@@ -1,29 +1,39 @@
 function WeatherSettings({ settings, onSettingsChange }) {
   const selectClass =
-    "mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-sky-400";
+    "mt-2.5 w-full rounded-xl border border-[#655773]/70 bg-[#211c30]/90 px-4 py-3 text-sm text-[#f8f2fb] shadow-inner shadow-black/10 outline-none transition duration-200 hover:border-[#a98bb8] focus:border-[#e7a6c4] focus:ring-2 focus:ring-[#e7a6c4]/15";
+
+  const labelClass = "block text-sm font-medium text-[#ddd4ef]";
 
   return (
-    <section className="mt-8 rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
-      <div className="mb-6">
-        <p className="text-sm text-sky-400">Personal preferences</p>
+    <section className="relative mt-8 overflow-hidden rounded-[1.75rem] border border-[rgba(221,212,239,0.15)] bg-gradient-to-br from-[#30283f]/95 via-[#292338]/95 to-[#241e32]/95 p-5 shadow-[0_18px_55px_rgba(8,5,18,0.22)] backdrop-blur-xl sm:p-7">
+      {/* Soft sakura glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[#d995bd]/[0.08] blur-3xl"
+      />
 
-        <h4 className="mt-1 text-xl font-semibold text-white">
+      <div className="relative mb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e7a6c4]">
+          Personal preferences
+        </p>
+
+        <h4 className="sakura-heading mt-2 text-xl font-semibold text-[#f8f2fb] sm:text-2xl">
           Weather Settings
         </h4>
 
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm leading-relaxed text-[#b9b0c8]">
           Choose the measurement units you prefer.
         </p>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {/* Temperature */}
         <div>
-          <label
-            htmlFor="temperatureUnit"
-            className="text-sm font-medium text-slate-300"
-          >
-            🌡️ Temperature
+          <label htmlFor="temperatureUnit" className={labelClass}>
+            <span className="mr-2" aria-hidden="true">
+              🌡️
+            </span>
+            Temperature
           </label>
 
           <select
@@ -41,11 +51,11 @@ function WeatherSettings({ settings, onSettingsChange }) {
 
         {/* Wind speed */}
         <div>
-          <label
-            htmlFor="windSpeedUnit"
-            className="text-sm font-medium text-slate-300"
-          >
-            💨 Wind speed
+          <label htmlFor="windSpeedUnit" className={labelClass}>
+            <span className="mr-2" aria-hidden="true">
+              💨
+            </span>
+            Wind speed
           </label>
 
           <select
@@ -64,11 +74,11 @@ function WeatherSettings({ settings, onSettingsChange }) {
 
         {/* Precipitation */}
         <div>
-          <label
-            htmlFor="precipitationUnit"
-            className="text-sm font-medium text-slate-300"
-          >
-            🌧️ Precipitation
+          <label htmlFor="precipitationUnit" className={labelClass}>
+            <span className="mr-2" aria-hidden="true">
+              🌧️
+            </span>
+            Precipitation
           </label>
 
           <select
@@ -85,7 +95,7 @@ function WeatherSettings({ settings, onSettingsChange }) {
         </div>
       </div>
 
-      <p className="mt-5 text-xs text-slate-500">
+      <p className="relative mt-6 border-t border-[rgba(221,212,239,0.1)] pt-4 text-xs leading-relaxed text-[#a99fb8]">
         Your selected units will be used throughout the weather dashboard.
       </p>
     </section>
